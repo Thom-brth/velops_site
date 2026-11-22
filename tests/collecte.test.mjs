@@ -7,10 +7,11 @@ import path from "node:path";
 import { lireFiche, lirePageListe, resumeSpec, ErreurStructure } from "../scripts/lib/source-html.mjs";
 import { lireFluxGoogle } from "../scripts/lib/source-flux.mjs";
 import { autorise, creerClient, lireRobots } from "../scripts/lib/http.mjs";
-import { categorieExclue, cleModele, corrigerNom, estElectrique, noter, prixDepuisTexte, raisonRejet, reconnaitreMarque, selectionner, valider } from "../scripts/lib/selection.mjs";
-import { executer } from "../scripts/collect.mjs";
+import { categorieExclue, cleModele, corrigerNom, corrigerTermes, ecartConseille, estElectrique, extraireAnnee, nettoyer, noter, prixDepuisTexte, raisonRejet, reconnaitreMarque, selectionner, termesInconnus, valider } from "../scripts/lib/selection.mjs";
+import { collecter, executer } from "../scripts/collect.mjs";
 
 const cfg = JSON.parse(fs.readFileSync(new URL("../config/bikestocks.json", import.meta.url), "utf8"));
+cfg.corrections_termes = JSON.parse(fs.readFileSync(new URL("../config/corrections_termes.json", import.meta.url), "utf8"));
 const fixture = (f) => fs.readFileSync(new URL(`fixtures/${f}`, import.meta.url), "utf8");
 const BASE = cfg.base_url;
 const silence = () => {};
@@ -53,7 +54,7 @@ describe("Parsing des pages BikeStocks enregistrées (si ces tests cassent, le s
     assert.equal(f.prix_barre, 1299);
     assert.equal(f.en_stock, true);
     assert.equal(f.materiau_cadre, "Aluminium");
-    assert.equal(f.groupe_transmission, "SHIMANO Grx820");
+    assert.equal(f.groupe_transmission, "Shimano Grx820", "casse de la marque normalisée");
     assert.ok(f.fil_ariane.some((a) => a.url.endsWith("gravier-2016")));
   });
 
@@ -116,10 +117,10 @@ describe("Filtre vélos électriques", () => {
 });
 
 describe("Score et sélection", () => {
-  test("corrections de traduction automatique avant la marque (config > corrections_noms)", () => {
+  test("corrections de traduction automatique avant la marque (corrections_termes.json et corrections_noms)", () => {
     const nom = (n) => reconnaitreMarque(corrigerNom(n, cfg), cfg.marques);
-    assert.deepEqual(nom("Bichi Bichi Olter PRO Ultegra Di2 2024"), { marque: "Bianchi", nom: "Oltre PRO Ultegra Di2 2024" });
-    assert.deepEqual(nom("Vélo Giant Propulser avancé PRO 2026"), { marque: "Giant", nom: "Propel Advanced PRO 2026" });
+    assert.deepEqual(nom("Bichi Bichi Olter PRO Ultegra Di2 2024"), { marque: "Bianchi", nom: "Oltre Pro Ultegra Di2 2024" });
+    assert.deepEqual(nom("Vélo Giant Propulser avancé PRO 2026"), { marque: "Giant", nom: "Propel Advanced Pro 2026" });
     assert.deepEqual(nom("Vélo Orbea Terra M41e équipe 1x 2024"), { marque: "Orbea", nom: "Terra M41e Team 1x 2024" });
     assert.equal(corrigerNom("Vélo Orbea Terra M41e", { }), "Vélo Orbea Terra M41e");
     assert.deepEqual(nom("Vélo BH GravelX EVO 3.0 2024 T.L et XL"), { marque: "BH", nom: "GravelX EVO 3.0 2024" });
@@ -127,14 +128,65 @@ describe("Score et sélection", () => {
     assert.deepEqual(nom("Vélo Orbea Alma m51 t.l"), { marque: "Orbea", nom: "Alma m51" });
   });
 
+  test("prix conseillé fabricant : écart arrondi, rien si absent ou inférieur au prix de vente", () => {
+    assert.equal(ecartConseille(2699, 4399), 39);
+    assert.equal(ecartConseille(1000, null), 0);
+    assert.equal(ecartConseille(1000, 1000), 0);
+    assert.equal(ecartConseille(1000, 900), 0);
+    const a = noter(velo({ prix: 2699, prix_barre: 4399 }), cfg.selection);
+    assert.deepEqual([a.prix_barre, a.remise_pct], [4399, 39], "prix conseillé gardé, écart utilisé par le tri et le score");
+    const b = noter(velo({ prix: 1000, prix_barre: 900 }), cfg.selection);
+    assert.deepEqual([b.prix_barre, b.remise_pct], [null, 0], "prix conseillé inférieur : ni prix conseillé ni badge");
+  });
+
+  test("table de correction des termes : mots entiers, insensible à la casse, casse des groupes", () => {
+    const t = cfg.corrections_termes;
+    assert.equal(corrigerTermes("Shimano Hard-Ace Di2", t), "Shimano Dura-Ace Di2");
+    assert.equal(corrigerTermes("Sram, forcer xplr haches e1 max 13s", t), "SRAM, Force XPLR AXS e1 max 13s");
+    assert.equal(corrigerTermes("Propel Advanced PRO Da", t), "Propel Advanced Pro Dura-Ace", "« Da » = Dura-Ace d'après la fiche espagnole");
+    assert.equal(corrigerTermes("Forcement Hachesse Bichiro", t), "Forcement Hachesse Bichiro", "mot qui contient ces lettres intact");
+    assert.equal(corrigerTermes("sram rival axs, shimano grx", t), "SRAM Rival AXS, Shimano GRX");
+    assert.deepEqual(termesInconnus("SRAM Force XPLR AXS e1 Bidulex 13s", cfg), ["Bidulex"]);
+  });
+
+  test("nom espagnol en capitales : casse corrigée, préfixe et tailles retirés", () => {
+    assert.deepEqual(reconnaitreMarque(corrigerNom("BICICLETA ORBEA ORCA M35I T.53 y 57", cfg), cfg.marques), { marque: "Orbea", nom: "Orca M35I" });
+    assert.deepEqual(reconnaitreMarque(corrigerNom("BICICLETA BH RS1 3.5 105 DI2 T.S, M y L", cfg), cfg.marques), { marque: "BH", nom: "RS1 3.5 105 Di2" });
+    assert.deepEqual(reconnaitreMarque(corrigerNom("BICICLETA MONTY KZ8 2022", cfg), cfg.marques), { marque: "Monty", nom: "KZ8 2022" });
+  });
+
+  test("année : nom espagnol, nom français puis description ; plage annee_min à l'an prochain", () => {
+    const sel = cfg.selection;
+    const le = new Date("2026-11-22");
+    assert.equal(extraireAnnee([null, "Vélo Orbea Orca m35i 2025"], sel, le), 2025);
+    assert.equal(extraireAnnee(["Orca M35I", "Orca", "cadre OMR 2024"], sel, le), 2024);
+    assert.equal(extraireAnnee(["Modèle 2017", "Modèle 2029", "R7150"], sel, le), null);
+    assert.equal(nettoyer({ ...velo(), nom: "Orca m35i 2025", annee: 2025 }).nom, "Orca m35i", "l'année est affichée à part, retirée du nom");
+  });
+
+  test("vélo sans année : exclu si exiger_annee, sinon gardé avec malus", async () => {
+    const lister = async () => [velo(), velo({ nom: "Sans Annee X", nom_source: "Vélo Merida Sans Annee X" })];
+    const source = { [cfg.source]: { lister } };
+    const avec = await collecter({ cfg, http: {}, log: silence, sources: source });
+    assert.equal(avec.velos.length, 1);
+    assert.ok(avec.velos.every((v) => Number.isInteger(v.annee)));
+    const souple = { ...cfg, selection: { ...cfg.selection, exiger_annee: false } };
+    const sans = await collecter({ cfg: souple, http: {}, log: silence, sources: source });
+    const x = sans.velos.find((v) => v.nom === "Sans Annee X");
+    assert.equal(x.annee, null);
+    assert.equal(x.score_detail.annee, -cfg.selection.malus_sans_annee);
+    assert.deepEqual(valider(sans, souple), []);
+    assert.ok(valider(sans, cfg).some((e) => /année/.test(e)), "avec exiger_annee, un vélo sans année est refusé à la validation");
+  });
+
   test("score = remise × poids + tailles (plafonnées) × poids + bonus marque (poids de la config)", () => {
     const p = cfg.selection.poids;
     const a = noter(velo({ prix: 850, prix_barre: 1000, tailles_disponibles: ["M"], marque: "Merida" }), cfg.selection);
     assert.equal(a.remise_pct, 15);
-    assert.deepEqual(a.score_detail, { remise: 15 * p.remise_par_point, tailles: p.par_taille_dispo, marque: 0 });
+    assert.deepEqual(a.score_detail, { remise: 15 * p.remise_par_point, tailles: p.par_taille_dispo, marque: 0, annee: 0 });
     assert.equal(a.score, 15 * p.remise_par_point + p.par_taille_dispo);
     const b = noter(velo({ prix: 1000, prix_barre: null, tailles_disponibles: ["XS", "S", "M", "L", "XL"], marque: "BH" }), cfg.selection);
-    assert.deepEqual(b.score_detail, { remise: 0, tailles: p.max_tailles_comptees * p.par_taille_dispo, marque: p.marque_reconnue });
+    assert.deepEqual(b.score_detail, { remise: 0, tailles: p.max_tailles_comptees * p.par_taille_dispo, marque: p.marque_reconnue, annee: 0 });
     assert.equal(b.prix_barre, null);
   });
 

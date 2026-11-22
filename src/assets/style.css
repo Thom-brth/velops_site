@@ -456,7 +456,8 @@ h3 { font-stretch: 84%; font-weight: 700; font-size: 1.25rem; line-height: 1.15;
 .velo-specs dt { color: var(--gris); }
 .velo-specs dd { margin: 0; text-align: right; font-weight: 600; }
 .velo-prix { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; font-stretch: 66%; font-weight: 850; font-size: 2.1rem; line-height: 1; }
-.velo-prix s { font-family: var(--f-mono); font-size: .85rem; font-weight: 500; color: var(--gris); }
+.velo-conseille { font-family: var(--f-mono); font-size: .78rem; color: var(--gris); }
+.velo-annee { color: var(--gris); }
 .velo .vendeur { font-size: .82rem; color: var(--gris); line-height: 1.45; }
 .velo .btn { margin-top: auto; }
 .montage { display: grid; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--signal); border: 2px solid var(--encre); }

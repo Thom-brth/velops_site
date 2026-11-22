@@ -4,7 +4,7 @@ title: "Vélos à vendre"
 titre_seo: "Vélos à vendre et montage à Brignais"
 surtitre: "Partenaire BikeStocks"
 chapo: "Une sélection de vélos intéressants chez notre partenaire BikeStocks, que je peux monter et régler à réception."
-description: "Sélection de vélos route, gravel et VTT en promotion chez BikeStocks, que Brignais Cycle peut monter et régler à réception."
+description: "Sélection de vélos route, gravel et VTT disponibles chez BikeStocks, que Brignais Cycle peut monter et régler à réception."
 scripts: ["/assets/velos.js"]
 ---
 {#- Page générée uniquement si data/site.json > SHOW_BIKES = true (voir velos-a-vendre.11tydata.js). -#}
@@ -30,7 +30,7 @@ scripts: ["/assets/velos.js"]
         <option value="score">Notre sélection</option>
         <option value="prix-asc">Prix croissant</option>
         <option value="prix-desc">Prix décroissant</option>
-        <option value="remise">Plus grosse remise</option>
+        <option value="remise">Plus gros écart avec le prix conseillé</option>
       </select>
     </label>
   </div>
@@ -39,7 +39,7 @@ scripts: ["/assets/velos.js"]
 
   <div class="velos" id="velos">
     {%- for v in bikes.velos %}
-    {{ carte(v, site.velos) }}
+    {{ carte(v, site.velos, afficherBadge) }}
     {%- endfor %}
   </div>
 </section>

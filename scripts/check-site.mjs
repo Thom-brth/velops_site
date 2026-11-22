@@ -10,7 +10,8 @@ const racine = fileURLToPath(new URL("../", import.meta.url));
 const json = (f) => JSON.parse(fs.readFileSync(path.join(racine, f), "utf8"));
 const site = json("data/site.json");
 const bikes = json("data/bikes.json");
-const maxVelos = json("config/bikestocks.json").selection.max_velos;
+const cfgVelos = json("config/bikestocks.json");
+const maxVelos = cfgVelos.selection.max_velos;
 const sortie = path.join(racine, "_site");
 if (!fs.existsSync(sortie)) throw new Error("Lancer d'abord npm run build");
 
@@ -29,6 +30,11 @@ for (const f of fichiers) {
   if (/document\.cookie|localStorage|sessionStorage|indexedDB/.test(contenu)) erreurs.push(`${nom} : stockage dans le navigateur`);
   if (!site.SHOW_BIKES && /velos-a-vendre|class="velo"/.test(contenu)) erreurs.push(`${nom} : trace du module vélos alors que SHOW_BIKES=false`);
   if (/@import|url\(["']?(https?:)?\/\//.test(nom.endsWith(".css") ? contenu : "")) erreurs.push(`${nom} : ressource CSS tierce`);
+  // Le site n'est pas vendeur : jamais de vocabulaire de réduction sur les prix BikeStocks (texte, alt, aria-label, JSON-LD).
+  if (/^(index\.html|velos-a-vendre[\/])/.test(nom)) {
+    const mot = contenu.replace(/<script[^>]*src=[^>]*><\/script>/g, "").match(/au lieu de|promo|soldes|réduction/i);
+    if (mot) erreurs.push(`${nom} : « ${mot[0]} » (prix BikeStocks présenté comme une réduction)`);
+  }
   if (!nom.endsWith(".html")) continue;
   for (const [, src] of contenu.matchAll(/<script[^>]*\ssrc="([^"]+)"/g))
     if (externe(src) && !(site.goatcounter && src.startsWith("https://gc.zgo.at/"))) erreurs.push(`${nom} : script tiers ${src}`);
@@ -55,9 +61,18 @@ if (site.SHOW_BIKES) {
       if (!lien || !lien[0].includes('target="_blank"') || !/rel="[^"]*noopener/.test(lien[0])) erreurs.push(`carte ${i + 1} : lien sans target=_blank rel=noopener`);
       else if (![attendu, attendu + "?"].some((a) => lien[1].replaceAll("&amp;", "&").startsWith(a))) erreurs.push(`carte ${i + 1} : lien ${lien[1]} ≠ fiche ${attendu}`);
       if (!c.includes(site.velos.mention_vendeur)) erreurs.push(`carte ${i + 1} : mention « Vendu et expédié par BikeStocks » absente`);
+      // Prix barré = prix conseillé fabricant : libellé explicite, badge seulement si l'option le permet.
+      const v = bikes.velos[i] ?? {};
+      const conseille = v.prix_barre > v.prix;
+      if (conseille !== c.includes("Prix conseillé fabricant")) erreurs.push(`carte ${i + 1} : « Prix conseillé fabricant » ${conseille ? "absent" : "affiché sans prix conseillé"}`);
+      const badge = c.includes('class="velo-remise"');
+      if (badge !== (conseille && cfgVelos.afficher_badge_remise !== false)) erreurs.push(`carte ${i + 1} : badge d'écart ${badge ? "affiché à tort" : "absent"}`);
+      if (badge && !c.includes(`-${v.remise_pct} % vs prix conseillé`)) erreurs.push(`carte ${i + 1} : badge sans « -${v.remise_pct} % vs prix conseillé »`);
+      if (!c.includes(v.annee ? `Année ${v.annee}` : "Année non précisée")) erreurs.push(`carte ${i + 1} : année absente`);
     });
     if (!html.includes("Sélection mise à jour le")) erreurs.push("page vélos : date de mise à jour absente");
     if (!html.includes('class="mention-vendeur"')) erreurs.push("page vélos : mention vendeur absente en haut de page");
+    if (!html.includes("Seul le prix affiché sur BikeStocks fait foi.")) erreurs.push("page vélos : mention « Seul le prix affiché sur BikeStocks fait foi » absente");
   }
 } else if (fs.existsSync(pageVelos)) erreurs.push("SHOW_BIKES=false mais la page vélos existe (supprimer _site et relancer le build)");
 

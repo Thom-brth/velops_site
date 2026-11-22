@@ -49,6 +49,7 @@ data/
   bikes.json         sélection BikeStocks (GÉNÉRÉ par la collecte, ne pas éditer à la main)
 config/
   bikestocks.json    tout le réglage de la collecte : catégories, exclusions, poids, sélecteurs…
+  corrections_termes.json  corrections des traductions automatiques et casse des marques et groupes
 src/
   _includes/         gabarits : base.njk (en-tête, pied), page-tete.njk, bande-rdv.njk,
                      tarifs.njk (lignes de prix), velo.njk (carte vélo), plan-velo.svg, icones.njk
@@ -109,10 +110,11 @@ Chaque nuit, `.github/workflows/site.yml` lance `npm run collect`, sur les serve
 1. **Liste** : lecture des 7 catégories de `config/bikestocks.json > categories`, page par page (lien `rel=next`, plafonné par `max_pages_par_categorie`). Pour chaque produit : id, nom, prix, prix barré, tailles **réellement en stock** (`data-quantity > 0`), lien, image.
 2. **Filtres** (`raisonRejet`) : banni, sans prix, hors stock, électrique (mots-clés, motifs, specs), catégorie exclue, hors gamme de prix.
 3. **Pré-sélection** des `max_fiches` meilleurs candidats (même algorithme que la sélection finale).
-4. **Contrôle de chaque fiche** : le JSON-LD `schema.org/Product` fait foi pour le prix et le stock. Le fil d'Ariane, la description et le tableau de specs servent à détecter un vélo électrique **mal rangé** (lignes « motor », « bateria », capacité en Wh, moteur Bosch, Shimano EP…). On y lit aussi le matériau du cadre et le dérailleur.
-5. **Sélection finale** : 24 vélos maximum (`max_velos`), puis **validation du schéma**, puis écriture atomique de `data/bikes.json`.
+4. **Contrôle de chaque fiche** : le JSON-LD `schema.org/Product` fait foi pour le prix et le stock. Le fil d'Ariane, la description et le tableau de specs servent à détecter un vélo électrique **mal rangé** (lignes « motor », « bateria », capacité en Wh, moteur Bosch, Shimano EP…). On y lit aussi le matériau du cadre et le dérailleur. **Nom, transmission et matériau sont repris de la fiche espagnole** (texte d'origine, alors que le site en français est traduit automatiquement), trouvée par le lien `hreflang="es-es"` de la fiche française ; si elle est illisible, on garde la française. Le lien « Voir sur BikeStocks » reste la fiche française.
+5. **Année** : cherchée dans le nom espagnol, le nom français puis la description (entre `annee_min` et l'année prochaine). Avec `exiger_annee: true`, les vélos sans année sont exclus et listés dans la sortie de la collecte.
+6. **Sélection finale** : 24 vélos maximum (`max_velos`), puis **validation du schéma**, puis écriture atomique de `data/bikes.json`.
 
-**Politesse** : une requête à la fois, 2 s minimum entre deux requêtes (`delai_ms`), user-agent `BrignaisCycleBot/1.0 (+e-mail)`, `robots.txt` lu en premier et respecté (si son serveur est en erreur, la collecte s'arrête), 200 requêtes maximum (`max_requetes`). Une collecte complète fait environ 70 requêtes et dure 4 à 5 minutes (mesuré le 18/11/2026 : 69 requêtes, 4 min 35).
+**Politesse** : une requête à la fois, 2 s minimum entre deux requêtes (`delai_ms`), user-agent `BrignaisCycleBot/1.0 (+e-mail)`, `robots.txt` lu en premier et respecté (si son serveur est en erreur, la collecte s'arrête), 200 requêtes maximum (`max_requetes`). Une collecte complète (listes, 60 fiches françaises et leurs 60 fiches espagnoles) dure 6 à 7 minutes (mesuré le 22/11/2026 : 6 min 03).
 
 > Les microdonnées des pages listes de BikeStocks sont fausses (prix « 95 », faux avis « asd/rty ») : elles ne sont pas utilisées.
 
@@ -147,14 +149,17 @@ Tout est dans `config/bikestocks.json > selection` :
 | Clé | Rôle | Défaut |
 |---|---|---|
 | `max_velos` | nombre de vélos affichés | 24 |
-| `prix_min`, `prix_max` | gamme de prix ; hors gamme = exclu (sauf épinglé) | 600 / 3 500 € |
-| `poids.remise_par_point` | points par % de remise (poids fort) | 2 |
+| `prix_min`, `prix_max` | gamme de prix ; hors gamme = exclu (sauf épinglé) | 0 / 100 000 € (tous les prix) |
+| `poids.remise_par_point` | points par % d'écart avec le prix conseillé fabricant (poids fort) | 3 |
 | `poids.par_taille_dispo` × `max_tailles_comptees` | points par taille en stock, plafonnés | 5 × 4 max |
-| `poids.marque_reconnue` + `marques_bonus` | bonus si la marque est dans la liste | 10 |
+| `poids.marque_reconnue` + `marques_bonus` | bonus si la marque est dans la liste | 15 |
 | `quotas` | minimum par famille si disponible | 6 route/gravel, 6 VTT |
+| `exiger_annee` | `true` : vélo sans année identifiable exclu. `false` : gardé, « Année non précisée » sur la carte | `true` |
+| `annee_min` | plus ancienne année acceptée | 2018 |
+| `malus_sans_annee` | points retirés au score d'un vélo sans année (si `exiger_annee: false`) | 20 |
 
-**Score** = remise (%) × 2 + min(tailles en stock, 4) × 5 + 10 si marque reconnue.
-Exemple : −25 %, 3 tailles, Orbea → 50 + 15 + 10 = **75 points**. Le détail est écrit dans `bikes.json` (`score_detail`) pour chaque vélo.
+**Score** = écart avec le prix conseillé (%) × 3 + min(tailles en stock, 4) × 5 + 15 si marque mise en avant (− 20 sans année, si `exiger_annee: false`).
+Exemple : 25 % sous le prix conseillé, 3 tailles, Orbea → 75 + 15 + 15 = **105 points**. Le détail est écrit dans `bikes.json` (`score_detail`) pour chaque vélo.
 
 Une seule variante par modèle : le nom est ramené à une « clé modèle » (sans année, taille ni couleur, voir `variantes_regex`) et seule la mieux notée est gardée.
 
@@ -169,6 +174,19 @@ Autres réglages de `config/bikestocks.json` :
 - `materiaux` : libellé du cadre ;
 - `selecteurs` : sélecteurs CSS ;
 - `flux` : plan A.
+
+### Prix affichés : prix conseillé, jamais « réduction »
+
+Brignais Cycle n'est pas le vendeur, et le prix barré de BikeStocks est le **prix public conseillé du fabricant**, pas un ancien prix pratiqué. Les cartes affichent donc « Prix conseillé fabricant : X € » et un badge « -X % vs prix conseillé », jamais « au lieu de », « promo », « soldes » ou « réduction » (`npm run check` le vérifie sur l'accueil et la page vélos). Sans prix conseillé, ou s'il est inférieur ou égal au prix de vente : ni prix conseillé ni badge. La mention « Prix et disponibilités indicatifs… Seul le prix affiché sur BikeStocks fait foi » reste en haut de page.
+
+`config/bikestocks.json > afficher_badge_remise` : `false` retire le badge (le prix conseillé reste affiché). Pris en compte au build suivant, sans nouvelle collecte.
+
+### Corriger les noms et les transmissions
+
+- `config/corrections_termes.json` : corrections mot à mot, appliquées au nom et à la transmission, insensibles à la casse et **sur des mots entiers** (« forcer » → « Force » ne touche pas « Forcement ») : `termes` (ex. « Hard-Ace » → « Dura-Ace », « haches » → « AXS », « Bichi » → « Bianchi »), `casse` (graphie de Shimano, SRAM, Dura-Ace, GRX, AXS…) et `mots_connus`. À chaque collecte, les mots de transmission absents de ce fichier sont listés (« Termes de transmission non reconnus ») : les ajouter à `termes` s'ils sont mal traduits, sinon à `mots_connus`.
+- `config/bikestocks.json > corrections_noms` : motifs (expressions régulières) qui retirent le préfixe « Bicicleta » et la taille en fin de nom (« T.55 », « T.L et XL », « T.53 y 57 »). Un nom tout en capitales est remis en casse normale.
+
+L'année est affichée sous le nom du modèle (« Année 2025 ») et retirée du nom lui-même.
 
 Lien de suivi : `data/site.json > velos.utm` (par défaut `utm_source=brignaiscycle&utm_medium=referral`) est ajouté à chaque lien « Voir sur BikeStocks ».
 

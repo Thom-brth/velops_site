@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { creerClient } from "./lib/http.mjs";
 import { sourceHtml } from "./lib/source-html.mjs";
 import { sourceFlux } from "./lib/source-flux.mjs";
-import { nettoyer, noter, raisonRejet, selectionner, valider } from "./lib/selection.mjs";
+import { nettoyer, noter, raisonRejet, selectionner, termesInconnus, valider } from "./lib/selection.mjs";
 
 const SOURCES = { html: sourceHtml, flux: sourceFlux };
 
@@ -49,8 +49,18 @@ export async function collecter({ cfg, http, maintenant = new Date(), log = cons
     }
     // Plus de la moitié des fiches illisibles : la structure du site a probablement changé, on garde l'ancienne sélection.
     if (erreurs.length > aVerifier.length / 2) throw new Error(`${erreurs.length}/${aVerifier.length} fiches illisibles (ex. ${erreurs[0]})`);
+    log(`Fiches espagnoles lues (nom et specs d'origine) : ${verifies.filter((v) => v.fiche_es).length}/${verifies.length}`);
     candidats = verifies;
   }
+
+  if (cfg.selection.exiger_annee) {
+    const sans = candidats.filter((v) => v.annee == null);
+    if (sans.length) log(`Exclus faute d'année (${sans.length}) : ${sans.map((v) => `${v.marque ?? ""} ${v.nom}`.trim()).join(" ; ")}`);
+    candidats = candidats.filter((v) => v.annee != null);
+  }
+  const inconnus = {};
+  for (const v of candidats) for (const m of termesInconnus(v.groupe_transmission, cfg)) inconnus[m] = (inconnus[m] ?? 0) + 1;
+  if (Object.keys(inconnus).length) log(`Termes de transmission non reconnus (à ajouter dans config/corrections_termes.json) : ${JSON.stringify(inconnus)}`);
 
   const velos = selectionner(candidats, cfg).map((v) => nettoyer({ ...v, date_collecte: date }));
   return { date_maj: date, source: cfg.source, velos };
@@ -79,6 +89,7 @@ export async function executer({ cfg, fichier, http, maintenant, ecrire = true, 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const racine = new URL("../", import.meta.url);
   const cfg = JSON.parse(fs.readFileSync(new URL("config/bikestocks.json", racine), "utf8"));
+  cfg.corrections_termes = JSON.parse(fs.readFileSync(new URL("config/corrections_termes.json", racine), "utf8"));
   if (/COMPL|[^\x20-\x7e]/.test(cfg.user_agent)) {
     console.error("config/bikestocks.json > user_agent : renseigner l'e-mail de contact (caractères ASCII uniquement) avant de lancer la collecte.");
     process.exit(1);

@@ -15,9 +15,42 @@ export function prixDepuisTexte(t) {
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
 }
 
-/** Corrige les traductions automatiques du site (« Bichi Olter » -> « Bianchi Oltre ») : config > corrections_noms. */
-export const corrigerNom = (nom, cfg) =>
-  (cfg.corrections_noms ?? []).reduce((s, [motif, remplacement]) => s.replace(new RegExp(motif, "gi"), remplacement), String(nom ?? "")).replace(/\s+/g, " ").trim();
+// Mot entier, lettres accentuées comprises : « forcer » ne touche pas « Forcement ».
+const motEntierU = (mot) => new RegExp(`(?<![\\p{L}\\p{N}])${echapper(mot)}(?![\\p{L}\\p{N}])`, "giu");
+
+/** Corrections de traduction automatique puis casse des marques et groupes (config/corrections_termes.json). */
+export function corrigerTermes(texte, table = {}) {
+  let s = String(texte ?? "");
+  for (const [de, vers] of table.termes ?? []) s = s.replace(motEntierU(de), vers);
+  for (const mot of table.casse ?? []) s = s.replace(motEntierU(mot), mot);
+  return s;
+}
+
+/** Mots d'une transmission absents du vocabulaire connu (à ajouter dans config/corrections_termes.json). */
+export function termesInconnus(texte, cfg) {
+  const t = cfg.corrections_termes ?? {};
+  const connus = new Set([...(t.casse ?? []), ...(t.mots_connus ?? []), ...cfg.marques].map(normaliser));
+  return (String(texte ?? "").match(/[\p{L}-]{3,}/gu) ?? []).filter((m) => !connus.has(normaliser(m)));
+}
+
+/** Nom du produit : motifs (config > corrections_noms), casse d'un nom tout en majuscules, puis termes. */
+export function corrigerNom(nom, cfg) {
+  let s = (cfg.corrections_noms ?? []).reduce((x, [motif, remplacement]) => x.replace(new RegExp(motif, "gi"), remplacement), String(nom ?? ""));
+  // Fiches espagnoles souvent en capitales (« ORBEA ORCA M35I ») : seuls les mots de 4 lettres ou plus passent en
+  // casse normale ; sigles et références (RS1, XO, CF, M35I) restent tels quels.
+  if (!/\p{Ll}/u.test(s)) s = s.replace(/\S+/g, (w) => (/^\p{L}{4,}$/u.test(w) ? w[0] + w.slice(1).toLowerCase() : w));
+  return corrigerTermes(s, cfg.corrections_termes).replace(/\s+/g, " ").trim();
+}
+
+/** Écart (%) entre le prix de vente et le prix conseillé fabricant ; 0 si pas de prix conseillé supérieur. */
+export const ecartConseille = (prix, conseille) => (conseille > prix ? Math.round((1 - prix / conseille) * 100) : 0);
+
+/** Première année plausible (sel.annee_min à l'année prochaine) trouvée dans les textes, dans l'ordre ; sinon null. */
+export function extraireAnnee(textes, sel, maintenant = new Date()) {
+  const max = maintenant.getFullYear() + 1;
+  for (const t of textes) for (const [a] of String(t ?? "").matchAll(/(?<!\d)20\d\d(?!\d)/g)) if (+a >= sel.annee_min && +a <= max) return +a;
+  return null;
+}
 
 /** « Vélo MERIDA Silex 400 2026 » -> { marque: "Merida", nom: "Silex 400 2026" } (marque = graphie de la config). */
 export function reconnaitreMarque(nomSource, marques) {
@@ -65,21 +98,27 @@ export function cleModele(velo, cfg) {
   return s.replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-/** Ajoute remise_pct, score et score_detail (transparent : chaque point est expliqué). */
+/**
+ * Ajoute annee, remise_pct, score et score_detail (transparent : chaque point est expliqué).
+ * prix_barre = prix conseillé fabricant relevé sur BikeStocks (pas un ancien prix) ; remise_pct = écart avec lui.
+ */
 export function noter(velo, sel) {
   const p = sel.poids;
-  const remise = velo.prix_barre > velo.prix ? Math.round((1 - velo.prix / velo.prix_barre) * 100) : 0;
+  const remise = ecartConseille(velo.prix, velo.prix_barre);
+  const annee = velo.annee ?? extraireAnnee([velo.nom_fiche_es, velo.nom_source, velo.nom, velo.description], sel);
   const bonus = sel.marques_bonus.some((m) => normaliser(m) === normaliser(velo.marque));
   const detail = {
     remise: remise * p.remise_par_point,
     tailles: Math.min(velo.tailles_disponibles?.length ?? 0, p.max_tailles_comptees) * p.par_taille_dispo,
     marque: bonus ? p.marque_reconnue : 0,
+    annee: annee == null && !sel.exiger_annee ? -sel.malus_sans_annee : 0,
   };
   return {
     ...velo,
+    annee,
     prix_barre: remise > 0 ? velo.prix_barre : null,
     remise_pct: remise,
-    score: detail.remise + detail.tailles + detail.marque,
+    score: detail.remise + detail.tailles + detail.marque + detail.annee,
     score_detail: detail,
   };
 }
@@ -130,11 +169,14 @@ export function selectionner(velos, cfg, max = cfg.selection.max_velos) {
 }
 
 const CHAMPS = [
-  "id", "nom", "marque", "categorie", "prix", "prix_barre", "remise_pct", "tailles_disponibles", "en_stock",
+  "id", "nom", "marque", "annee", "categorie", "prix", "prix_barre", "remise_pct", "tailles_disponibles", "en_stock",
   "url_fiche", "url_image", "materiau_cadre", "groupe_transmission", "date_collecte", "score", "score_detail",
 ];
-/** Ne garde que les champs publiés dans bikes.json (pas de description, specs… internes). */
-export const nettoyer = (v) => Object.fromEntries(CHAMPS.map((k) => [k, v[k] ?? null]));
+/** Ne garde que les champs publiés dans bikes.json ; l'année, affichée à part, est retirée du nom. */
+export function nettoyer(v) {
+  const nom = v.annee ? String(v.nom).replace(new RegExp(`(?<!\\d)${v.annee}(?!\\d)`), "").replace(/\s+/g, " ").trim() || v.nom : v.nom;
+  return Object.fromEntries(CHAMPS.map((k) => [k, (k === "nom" ? nom : v[k]) ?? null]));
+}
 
 /** Validation du schéma de bikes.json avant écriture. Renvoie la liste des erreurs (vide = valide). */
 export function valider(data, cfg) {
@@ -160,6 +202,7 @@ export function valider(data, cfg) {
     if (v.url_image != null && !/^https:\/\//.test(v.url_image)) e("url_image invalide");
     if (Number.isNaN(Date.parse(v.date_collecte))) e("date_collecte invalide");
     if (typeof v.score !== "number") e("score manquant");
+    if (v.annee != null ? !Number.isInteger(v.annee) : cfg.selection.exiger_annee) e("année manquante ou invalide");
     const elec = estElectrique(v, cfg);
     if (elec) e(`vélo électrique (${elec})`);
     if (ids.has(v.id)) e("id en double");

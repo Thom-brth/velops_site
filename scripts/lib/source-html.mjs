@@ -2,7 +2,7 @@
 // Ordre de préférence sur la fiche : JSON-LD schema.org/Product > sélecteurs CSS (config > selecteurs).
 // Les microdonnées des pages listes ne sont PAS utilisées : relevées fausses (prix « 95 », faux avis).
 import * as cheerio from "cheerio";
-import { corrigerNom, normaliser, prixDepuisTexte, reconnaitreMarque } from "./selection.mjs";
+import { corrigerNom, corrigerTermes, normaliser, prixDepuisTexte, reconnaitreMarque } from "./selection.mjs";
 
 export class ErreurStructure extends Error {}
 
@@ -88,7 +88,8 @@ export function lireFiche(html, url, cfg) {
       .get(),
     specs,
     materiau_cadre: materiau(specs[s.spec_materiau], cfg),
-    groupe_transmission: resumeSpec(specs[s.spec_transmission]),
+    groupe_transmission: specs[s.spec_transmission] ? resumeSpec(corrigerTermes(specs[s.spec_transmission], cfg.corrections_termes)) : null,
+    url_es: $(s.alternate_es).first().attr("href") ?? null,
   };
 }
 
@@ -111,11 +112,27 @@ export const sourceHtml = {
     return [...parId.values()];
   },
 
-  /** Ouvre la fiche : le prix et le stock du JSON-LD font foi ; ajoute de quoi détecter un électrique mal rangé. */
+  /**
+   * Ouvre la fiche : le prix et le stock du JSON-LD font foi ; ajoute de quoi détecter un électrique mal rangé.
+   * Nom, transmission et matériau viennent de la fiche espagnole (texte d'origine, pas de traduction automatique)
+   * quand elle est lisible ; sinon de la fiche française. Le lien affiché reste la fiche française.
+   */
   async verifier(velo, cfg, http) {
     const f = lireFiche(await http.texte(velo.url_fiche), velo.url_fiche, cfg);
+    let es = null;
+    if (f.url_es) {
+      try {
+        es = lireFiche(await http.texte(f.url_es), f.url_es, cfg);
+      } catch {
+        es = null; // fiche espagnole absente ou illisible : on garde la française
+      }
+    }
+    const nomEs = es?.nom_fiche ? reconnaitreMarque(corrigerNom(es.nom_fiche, cfg), cfg.marques) : null;
     return {
       ...velo,
+      ...(nomEs?.marque ? nomEs : {}),
+      fiche_es: Boolean(es),
+      nom_fiche_es: es?.nom_fiche ?? null,
       prix: f.prix ?? velo.prix,
       prix_barre: f.prix_barre ?? velo.prix_barre,
       en_stock: velo.en_stock && f.en_stock,
@@ -123,8 +140,8 @@ export const sourceHtml = {
       description: `${f.nom_fiche ?? ""} ${f.description}`,
       fil_ariane: f.fil_ariane,
       specs: f.specs,
-      materiau_cadre: f.materiau_cadre,
-      groupe_transmission: f.groupe_transmission,
+      materiau_cadre: es?.materiau_cadre ?? f.materiau_cadre,
+      groupe_transmission: es?.groupe_transmission ?? f.groupe_transmission,
     };
   },
 };

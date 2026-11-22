@@ -1,0 +1,26 @@
+{
+  "_lisez_moi": "Corrections appliquées après l'extraction, au nom du vélo et à la transmission, insensibles à la casse et sur des mots entiers uniquement (« forcer » ne touche pas « Forcement »). « termes » : [terme erroné, correction], appliqués dans l'ordre (mettre les expressions longues avant les mots seuls). « casse » : graphie officielle imposée aux marques et groupes. « mots_connus » : vocabulaire de transmission normal ; la collecte liste dans sa sortie les autres mots rencontrés, pour compléter ce fichier.",
+  "termes": [
+    ["Bichi Bianchi", "Bianchi"],
+    ["Bichen Bianchi", "Bianchi"],
+    ["Bichi", "Bianchi"],
+    ["Bichen", "Bianchi"],
+    ["BITT BH", "BH"],
+    ["Biky", "BH"],
+    ["Hard-Ace", "Dura-Ace"],
+    ["forcer", "Force"],
+    ["haches", "AXS"],
+    ["PRO Da", "Pro Dura-Ace"],
+    ["Olter", "Oltre"],
+    ["Allread", "Allroad"],
+    ["Propulser avancé", "Propel Advanced"],
+    ["aride", "Arid"],
+    ["équipe", "Team"],
+    ["velocidades", "vitesses"]
+  ],
+  "casse": ["Shimano", "SRAM", "Dura-Ace", "Ultegra", "105", "GRX", "XT", "XTR", "Deore", "Di2", "AXS", "Force", "Rival", "Apex", "XPLR", "Eagle", "Pro"],
+  "mots_connus": [
+    "Tiagra", "Sora", "Claris", "Cues", "Altus", "Acera", "Alivio", "Tourney", "SLX", "Red", "Campagnolo", "Ekar", "Chorus", "Record",
+    "Microshift", "Transmission", "Max", "Mullet", "Wireless", "Axes", "vitesses", "vitesse", "speed"
+  ]
+}

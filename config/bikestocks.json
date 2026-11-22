@@ -39,8 +39,15 @@
   "regex_electriques": ["\\b\\d{3,4} ?wh\\b", "\\btq[- ]?hpr", "\\bep ?[0-9]{1,3}\\b", "\\be[0-9]{4}\\b"],
   "specs_electriques": ["motor", "bateria", "display"],
 
+  "_afficher_badge_remise": "true : badge « -X % vs prix conseillé » sur les cartes. false : aucun badge (le prix conseillé fabricant reste affiché à côté du prix).",
+  "afficher_badge_remise": true,
+
   "selection": {
     "max_velos": 24,
+    "_annee": "Année cherchée dans le nom espagnol, le nom français puis la description de la fiche (entre annee_min et l'année prochaine). exiger_annee true : vélo sans année exclu. false : gardé, « Année non précisée » sur la carte et malus_sans_annee points retirés au score.",
+    "exiger_annee": true,
+    "annee_min": 2018,
+    "malus_sans_annee": 20,
     "_gamme": "Tous les prix (choix de l'exploitant). Pour limiter plus tard : resserrer prix_min / prix_max. Hors gamme = exclu, sauf vélo épinglé.",
     "prix_min": 0,
     "prix_max": 100000,
@@ -61,16 +68,10 @@
     "bannis": []
   },
 
-  "_corrections_noms": "Le site BikeStocks en français est traduit automatiquement (« Bichi Olter » pour Bianchi Oltre). Chaque ligne : [motif, remplacement], insensible à la casse, appliquée au nom avant la reconnaissance de la marque. La dernière retire la taille en fin de nom (« T.55 », « T.L et XL »), déjà affichée à part.",
+  "_corrections_noms": "Motifs (expressions régulières) appliqués au nom avant la reconnaissance de la marque : [motif, remplacement], insensible à la casse. Retire le préfixe espagnol « Bicicleta » et la taille en fin de nom (« T.55 », « T.L et XL », « T.53 y 57 »), déjà affichée à part. Les corrections mot à mot (traductions ratées, casse des marques et groupes) sont dans config/corrections_termes.json.",
   "corrections_noms": [
-    ["\\b(bichi|bichen)\\b", "Bianchi"],
-    ["\\bolter\\b", "Oltre"],
-    ["\\ballread\\b", "Allroad"],
-    ["propulser avanc[ée]", "Propel Advanced"],
-    ["\\baride\\b", "Arid"],
-    ["(^|\\s)équipe(?=\\s|$)", "$1Team"],
     ["^bicicleta\\s+", ""],
-    ["\\s+t\\.\\s?[a-z0-9]+(\\s+et\\s+[a-z0-9]+)*$", ""]
+    ["\\s+t\\.\\s?[a-z0-9]+((\\s*,\\s*|\\s+(et|y)\\s+)[a-z0-9]+)*$", ""]
   ],
 
   "_marques": "Sert à reconnaître la marque dans le nom du produit (« Vélo MERIDA Silex 400 » -> MERIDA). Ajouter ici une marque manquante.",
@@ -89,7 +90,8 @@
     { "contient": "alu", "libelle": "Aluminium" },
     { "contient": "acier", "libelle": "Acier" },
     { "contient": "steel", "libelle": "Acier" },
-    { "contient": "cromo", "libelle": "Acier" }
+    { "contient": "cromo", "libelle": "Acier" },
+    { "contient": "acero", "libelle": "Acier" }
   ],
 
   "_variantes":"Expressions retirées du nom pour reconnaître deux variantes du même modèle (année, taille, couleur).",
@@ -123,7 +125,8 @@
       "spec_cellule": "#description td",
       "spec_icone_regex": "/productos/([\\w-]+)\\.png",
       "spec_materiau": "cuadros",
-      "spec_transmission": "cambio"
+      "spec_transmission": "cambio",
+      "alternate_es": "link[rel=\"alternate\"][hreflang=\"es-es\"]"
     }
   },
 

@@ -1,11 +1,12 @@
 {
-  "date_maj": "2026-11-19T16:39:12.336Z",
+  "date_maj": "2026-11-22T10:17:23.234Z",
   "source": "html",
   "velos": [
     {
       "id": "47944",
-      "nom": "OIZ MPRO XO 2023",
+      "nom": "OIZ Mpro XO",
       "marque": "Orbea",
+      "annee": 2023,
       "categorie": "vtt",
       "prix": 3999,
       "prix_barre": 6999,
@@ -18,18 +19,20 @@
       "url_image": "https://www.bikestocks.es/79234-thickbox_default/bicicleta-orbea-oiz-mpro-xo-2023-txl.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 149,
       "score_detail": {
         "remise": 129,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "50495",
-      "nom": "Arcadex Comp APEX XPLR 2026",
+      "nom": "Arcadex Comp Apex XPLR",
       "marque": "Bianchi",
+      "annee": 2026,
       "categorie": "gravel",
       "prix": 1899.01,
       "prix_barre": 3499.01,
@@ -42,19 +45,21 @@
       "url_fiche": "https://www.bikestocks.es/fr/bichi-bianchi-arcadex-comp-apex-xplr-2026-50495.html",
       "url_image": "https://www.bikestocks.es/85714-thickbox_default/bichi-bianchi-arcadex-comp-apex-xplr-2026.jpg",
       "materiau_cadre": null,
-      "groupe_transmission": "Sram apex xplr, 12sp",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "groupe_transmission": "SRAM Apex XPLR, 12sp",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 148,
       "score_detail": {
         "remise": 138,
         "tailles": 10,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "46680",
-      "nom": "RS1 4.0 2023",
+      "nom": "RS1 4.0 Rival AXS",
       "marque": "BH",
+      "annee": 2023,
       "categorie": "route",
       "prix": 2599.01,
       "prix_barre": 4499.91,
@@ -67,18 +72,20 @@
       "url_image": "https://www.bikestocks.es/80119-thickbox_default/bike-bh-rs1-40-2023.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 146,
       "score_detail": {
         "remise": 126,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "47700",
-      "nom": "Terra M41e Team 1x 2024",
+      "nom": "Terra M41E Team 1X",
       "marque": "Orbea",
+      "annee": 2024,
       "categorie": "gravel",
       "prix": 2199,
       "prix_barre": 3599,
@@ -92,18 +99,20 @@
       "url_image": "https://www.bikestocks.es/80659-thickbox_default/velo-orbea-terra-m41e-equipe-1x-2024.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 142,
       "score_detail": {
         "remise": 117,
         "tailles": 10,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "51534",
-      "nom": "Infinito Up. DI2 POWERMETER 2026",
+      "nom": "Infinito ULT. Di2 Powermeter",
       "marque": "Bianchi",
+      "annee": 2026,
       "categorie": "route",
       "prix": 3799,
       "prix_barre": 6899,
@@ -114,20 +123,22 @@
       "en_stock": true,
       "url_fiche": "https://www.bikestocks.es/fr/bichi-bianchi-infinito-up-di2-powermeter-2026-51534.html",
       "url_image": "https://www.bikestocks.es/88689-thickbox_default/bichi-bianchi-infinito-up-di2-powermeter-2026.jpg",
-      "materiau_cadre": null,
-      "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "materiau_cadre": "Carbone",
+      "groupe_transmission": "Shimano Ultegra Di2 2x12 vitesses",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 140,
       "score_detail": {
         "remise": 135,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "47859",
-      "nom": "Terra M20i Team 2024",
+      "nom": "Terra M20I Team",
       "marque": "Orbea",
+      "annee": 2024,
       "categorie": "gravel",
       "prix": 3499,
       "prix_barre": 5799,
@@ -140,18 +151,20 @@
       "url_image": "https://www.bikestocks.es/80597-thickbox_default/velo-orbea-terra-m20i-team-2024.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 140,
       "score_detail": {
         "remise": 120,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "47933",
-      "nom": "F-PODIUM CARBON 2024",
+      "nom": "F-PODIUM Carbon",
       "marque": "Mondraker",
+      "annee": 2024,
       "categorie": "vtt",
       "prix": 2998.99,
       "prix_barre": 4998.99,
@@ -164,42 +177,47 @@
       "url_image": "https://www.bikestocks.es/79221-thickbox_default/bicicleta-mondraker-f-podium-carbon-2024-tl.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 140,
       "score_detail": {
         "remise": 120,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
-      "id": "49062",
-      "nom": "Orca m35i 2025",
-      "marque": "Orbea",
+      "id": "47054",
+      "nom": "RS1 3.5 105 Di2",
+      "marque": "BH",
+      "annee": 2023,
       "categorie": "route",
-      "prix": 2699,
-      "prix_barre": 4399,
-      "remise_pct": 39,
+      "prix": 2399,
+      "prix_barre": 3899,
+      "remise_pct": 38,
       "tailles_disponibles": [
-        "57"
+        "M",
+        "L"
       ],
       "en_stock": true,
-      "url_fiche": "https://www.bikestocks.es/fr/velo-orbea-orca-m35i-2025-49062.html",
-      "url_image": "https://www.bikestocks.es/82257-thickbox_default/velo-orbea-orca-m35i-2025.jpg",
-      "materiau_cadre": "Carbone",
-      "groupe_transmission": "Shimano 105 Di2 R7150",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
-      "score": 137,
+      "url_fiche": "https://www.bikestocks.es/fr/bike-bh-rs1-35-105-di2-2023-47054.html",
+      "url_image": "https://www.bikestocks.es/78025-thickbox_default/bike-bh-rs1-35-105-di2-2023.jpg",
+      "materiau_cadre": null,
+      "groupe_transmission": null,
+      "date_collecte": "2026-11-22T10:17:23.234Z",
+      "score": 139,
       "score_detail": {
-        "remise": 117,
-        "tailles": 5,
-        "marque": 15
+        "remise": 114,
+        "tailles": 10,
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "47815",
-      "nom": "Lynx Race 8.5 2024",
+      "nom": "Lynx Race 8.5",
       "marque": "BH",
+      "annee": 2024,
       "categorie": "vtt",
       "prix": 3499,
       "prix_barre": 5699.9,
@@ -212,18 +230,46 @@
       "url_image": "https://www.bikestocks.es/79003-thickbox_default/bike-bh-lynx-race-85-2024.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 137,
       "score_detail": {
         "remise": 117,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
+      }
+    },
+    {
+      "id": "49062",
+      "nom": "Orca M35I",
+      "marque": "Orbea",
+      "annee": 2025,
+      "categorie": "route",
+      "prix": 2699,
+      "prix_barre": 4399,
+      "remise_pct": 39,
+      "tailles_disponibles": [
+        "57"
+      ],
+      "en_stock": true,
+      "url_fiche": "https://www.bikestocks.es/fr/velo-orbea-orca-m35i-2025-49062.html",
+      "url_image": "https://www.bikestocks.es/82257-thickbox_default/velo-orbea-orca-m35i-2025.jpg",
+      "materiau_cadre": "Carbone",
+      "groupe_transmission": "Shimano 105 Di2 R7150",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
+      "score": 137,
+      "score_detail": {
+        "remise": 117,
+        "tailles": 5,
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "47069",
-      "nom": "Impulse Allroad GRX 600 2023",
+      "nom": "Impulso Allroad GRX 600",
       "marque": "Bianchi",
+      "annee": 2023,
       "categorie": "gravel",
       "prix": 1399,
       "prix_barre": 2499,
@@ -236,18 +282,20 @@
       "url_image": "https://www.bikestocks.es/77054-thickbox_default/bichen-bianchi-impulse-allread-grx-600-2023-t55.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 137,
       "score_detail": {
         "remise": 132,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "48057",
-      "nom": "GravelX EVO 3.0 2024",
+      "nom": "Gravelx EVO 3.0",
       "marque": "BH",
+      "annee": 2024,
       "categorie": "gravel",
       "prix": 1999,
       "prix_barre": 3299,
@@ -260,18 +308,20 @@
       "url_image": "https://www.bikestocks.es/79672-thickbox_default/bike-bh-gravelx-evo-30-2024-tl-et-xl.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 137,
       "score_detail": {
         "remise": 117,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "46623",
       "nom": "Avant H40",
       "marque": "Orbea",
+      "annee": 2021,
       "categorie": "route",
       "prix": 999,
       "prix_barre": 1599,
@@ -284,18 +334,20 @@
       "url_image": "https://www.bikestocks.es/75905-thickbox_default/velo-orbea-avant-h40-t49-et-57.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 134,
       "score_detail": {
         "remise": 114,
         "tailles": 5,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "47959",
-      "nom": "Oltre PRO Ultegra Di2 2024",
+      "nom": "Oltre Pro Ultegra Di2",
       "marque": "Bianchi",
+      "annee": 2024,
       "categorie": "route",
       "prix": 4499,
       "prix_barre": 7949,
@@ -308,18 +360,20 @@
       "url_image": "https://www.bikestocks.es/86569-thickbox_default/bichi-bichi-olter-pro-ultegra-di2-2024-t55.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 134,
       "score_detail": {
         "remise": 129,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "49018",
-      "nom": "Carbon Arid S 2025",
+      "nom": "Arid Carbon S",
       "marque": "Mondraker",
+      "annee": 2025,
       "categorie": "gravel",
       "prix": 1999,
       "prix_barre": 3199,
@@ -331,44 +385,21 @@
       "url_fiche": "https://www.bikestocks.es/fr/velo-mondraker-carbon-aride-s-2025-tm-49018.html",
       "url_image": "https://www.bikestocks.es/81782-thickbox_default/velo-mondraker-carbon-aride-s-2025-tm.jpg",
       "materiau_cadre": "Carbone",
-      "groupe_transmission": "Shimano GRX RX-822-GS, 12S",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "groupe_transmission": "Shimano GRX RX-822-GS, 12s",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 134,
       "score_detail": {
         "remise": 114,
         "tailles": 5,
-        "marque": 15
-      }
-    },
-    {
-      "id": "47268",
-      "nom": "Terra m21e Team 1x",
-      "marque": "Orbea",
-      "categorie": "gravel",
-      "prix": 3499,
-      "prix_barre": 5499,
-      "remise_pct": 36,
-      "tailles_disponibles": [
-        "S",
-        "M"
-      ],
-      "en_stock": true,
-      "url_fiche": "https://www.bikestocks.es/fr/velo-orbea-terra-m21e-equipe-1x-ts-et-m-47268.html",
-      "url_image": "https://www.bikestocks.es/77703-thickbox_default/velo-orbea-terra-m21e-equipe-1x-ts-et-m.jpg",
-      "materiau_cadre": null,
-      "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
-      "score": 133,
-      "score_detail": {
-        "remise": 108,
-        "tailles": 10,
-        "marque": 15
+        "marque": 15,
+        "annee": 0
       }
     },
     {
       "id": "48564",
-      "nom": "Oltre XR3 105 / UL 2024",
+      "nom": "Oltre XR3 105/ULT SE",
       "marque": "Bianchi",
+      "annee": 2024,
       "categorie": "route",
       "prix": 1899,
       "prix_barre": 3299,
@@ -381,42 +412,20 @@
       "url_image": "https://www.bikestocks.es/80823-thickbox_default/bichi-bianchi-olter-xr3-105-ul-2024.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 131,
       "score_detail": {
         "remise": 126,
         "tailles": 5,
-        "marque": 0
-      }
-    },
-    {
-      "id": "46529",
-      "nom": "Alma m51",
-      "marque": "Orbea",
-      "categorie": "vtt",
-      "prix": 1399.01,
-      "prix_barre": 2199.01,
-      "remise_pct": 36,
-      "tailles_disponibles": [
-        "L"
-      ],
-      "en_stock": true,
-      "url_fiche": "https://www.bikestocks.es/fr/velo-orbea-alma-m51-tl-46529.html",
-      "url_image": "https://www.bikestocks.es/76128-thickbox_default/velo-orbea-alma-m51-tl.jpg",
-      "materiau_cadre": null,
-      "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
-      "score": 128,
-      "score_detail": {
-        "remise": 108,
-        "tailles": 5,
-        "marque": 15
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "48314",
-      "nom": "IZALCO MAX 8.9 2024",
+      "nom": "Izalco MAX 8.9",
       "marque": "Focus",
+      "annee": 2024,
       "categorie": "route",
       "prix": 2669,
       "prix_barre": 4499,
@@ -429,18 +438,20 @@
       "url_image": "https://www.bikestocks.es/88964-thickbox_default/bicicleta-focus-izalco-max-89-2024.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 128,
       "score_detail": {
         "remise": 123,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "48930",
-      "nom": "Oltre Comp Ultegra Di2 12SP 2025",
+      "nom": "Oltre Comp Ultegra Di2 12SP",
       "marque": "Bianchi",
+      "annee": 2025,
       "categorie": "route",
       "prix": 3499,
       "prix_barre": 5899,
@@ -452,19 +463,21 @@
       "url_fiche": "https://www.bikestocks.es/fr/bichi-bianchi-oltre-comp-ultegra-di2-12sp-2025-48930.html",
       "url_image": "https://www.bikestocks.es/87686-thickbox_default/bichi-bianchi-oltre-comp-ultegra-di2-12sp-2025.jpg",
       "materiau_cadre": "Carbone",
-      "groupe_transmission": "Shimano Ultegra Di2 12SP, RD-R8150",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "groupe_transmission": "Shimano Ultegra Di2 12sp, RD-R8150",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 128,
       "score_detail": {
         "remise": 123,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "50545",
-      "nom": "Crosshill cf 8.0 2026",
+      "nom": "Crosshill CF 8.0",
       "marque": "Lapierre",
+      "annee": 2026,
       "categorie": "gravel",
       "prix": 3599,
       "prix_barre": 5999,
@@ -475,20 +488,22 @@
       "en_stock": true,
       "url_fiche": "https://www.bikestocks.es/fr/velo-lapierre-crosshill-cf-80-2026-50545.html",
       "url_image": "https://www.bikestocks.es/85795-thickbox_default/velo-lapierre-crosshill-cf-80-2026.jpg",
-      "materiau_cadre": null,
-      "groupe_transmission": "Sram, forcer xplr haches e1 max 13s",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "materiau_cadre": "Carbone",
+      "groupe_transmission": "SRAM, Force XPLR AXS E1 MAX 13s",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 125,
       "score_detail": {
         "remise": 120,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "50594",
-      "nom": "Propel Advanced PRO Da 2026",
+      "nom": "Propel Advanced Pro Dura-Ace",
       "marque": "Giant",
+      "annee": 2026,
       "categorie": "route",
       "prix": 4999,
       "prix_barre": 7999,
@@ -501,19 +516,21 @@
       "url_fiche": "https://www.bikestocks.es/fr/velo-giant-propulser-avance-pro-da-2026-50594.html",
       "url_image": "https://www.bikestocks.es/85952-thickbox_default/velo-giant-propulser-avance-pro-da-2026.jpg",
       "materiau_cadre": null,
-      "groupe_transmission": "Shimano Hard-Ace Di2 ST-R9250",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "groupe_transmission": "Shimano Dura-Ace Di2 ST-R9250",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 124,
       "score_detail": {
         "remise": 114,
         "tailles": 10,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "48696",
-      "nom": "mako PRO Xt 2025",
+      "nom": "Mako Pro XT",
       "marque": "Berria",
+      "annee": 2025,
       "categorie": "vtt",
       "prix": 2499,
       "prix_barre": 4099,
@@ -525,19 +542,21 @@
       "url_fiche": "https://www.bikestocks.es/fr/bicyclettes-berria-mako-pro-xt-2025-ts-48696.html",
       "url_image": "https://www.bikestocks.es/80949-thickbox_default/bicyclettes-berria-mako-pro-xt-2025-ts.jpg",
       "materiau_cadre": "Carbone",
-      "groupe_transmission": "Shimano XT RD-M8100, Cage en aluminium, 12 Vitesse",
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "groupe_transmission": "Shimano XT RD-M8100, Aluminum cage, 12 Speed",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 122,
       "score_detail": {
         "remise": 117,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "46342",
-      "nom": "Aria 105 Di2 2023",
+      "nom": "Aria 105 Di2",
       "marque": "Bianchi",
+      "annee": 2023,
       "categorie": "route",
       "prix": 2699,
       "prix_barre": 4299,
@@ -551,18 +570,20 @@
       "url_image": "https://www.bikestocks.es/77561-thickbox_default/bichi-bianchi-aria-105-di2-2023.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 121,
       "score_detail": {
         "remise": 111,
         "tailles": 10,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
       }
     },
     {
       "id": "44575",
-      "nom": "KZ8 2022",
+      "nom": "KZ8",
       "marque": "Monty",
+      "annee": 2022,
       "categorie": "vtt",
       "prix": 499,
       "prix_barre": 799,
@@ -575,12 +596,39 @@
       "url_image": "https://www.bikestocks.es/70034-thickbox_default/bicicleta-monty-kz8-2022.jpg",
       "materiau_cadre": null,
       "groupe_transmission": null,
-      "date_collecte": "2026-11-19T16:39:12.336Z",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
       "score": 119,
       "score_detail": {
         "remise": 114,
         "tailles": 5,
-        "marque": 0
+        "marque": 0,
+        "annee": 0
+      }
+    },
+    {
+      "id": "49906",
+      "nom": "Occam SL M30",
+      "marque": "Orbea",
+      "annee": 2026,
+      "categorie": "vtt",
+      "prix": 2899,
+      "prix_barre": 4299,
+      "remise_pct": 33,
+      "tailles_disponibles": [
+        "L"
+      ],
+      "en_stock": true,
+      "url_fiche": "https://www.bikestocks.es/fr/velo-orbea-occam-sl-m30-2026-49906.html",
+      "url_image": "https://www.bikestocks.es/84692-thickbox_default/velo-orbea-occam-sl-m30-2026.jpg",
+      "materiau_cadre": null,
+      "groupe_transmission": "Shimano XT M8100 SGS Shadow Plus",
+      "date_collecte": "2026-11-22T10:17:23.234Z",
+      "score": 119,
+      "score_detail": {
+        "remise": 99,
+        "tailles": 5,
+        "marque": 15,
+        "annee": 0
       }
     }
   ]
