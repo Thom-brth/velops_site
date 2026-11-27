@@ -17,6 +17,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {%- if site.noindex %}
+  <meta name="robots" content="noindex, nofollow">{# version d'aperçu : pas d'indexation par les moteurs #}
+  {%- endif %}
   <title>{{ titre_seo or title }}{% if page.url != "/" %} · {{ site.nom }}{% endif %}</title>
   <meta name="description" content="{{ description or site.description }}">
   <meta property="og:type" content="website">

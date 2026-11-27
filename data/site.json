@@ -1,7 +1,10 @@
 {
   "_lisez_moi": "Coordonnées et réglages du site. Tout texte « [À COMPLÉTER : …] » doit être remplacé avant la mise en ligne (npm run check les liste).",
 
-  "SHOW_BIKES": false,
+  "SHOW_BIKES": true,
+
+  "_noindex": "true : version d'aperçu, chaque page demande aux moteurs de recherche de ne pas l'indexer. À passer à false pour la vraie mise en ligne.",
+  "noindex": true,
 
   "nom": "Brignais Cycle",
   "url": "[À COMPLÉTER : https://nom-de-domaine.fr]",
